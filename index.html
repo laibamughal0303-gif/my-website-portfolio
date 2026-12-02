@@ -1,0 +1,494 @@
+<!-- ... existing code ... -->
+  <title>Laiba Mughal — Graphic and Web Designer Portfolio</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans + Space Grotesk + Caveat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+            script: ['"Caveat"', 'cursive'],
+          },
+          colors: {
+            zine: {
+              bg: '#0E0E10',
+              pink: '#F2A3C7',
+              pinkDeep: '#E27BAE',
+              blush: '#FCECF3',
+              ink: '#141416',
+              paper: '#F7F3F5',
+            },
+          },
+          keyframes: {
+            floatCard: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-6px)' },
+            },
+            spinSlow: {
+              '0%': { transform: 'rotate(0deg)' },
+              '100%': { transform: 'rotate(360deg)' },
+            },
+          },
+          animation: {
+            'float-card': 'floatCard 4.5s ease-in-out infinite',
+            'spin-slow': 'spinSlow 18s linear infinite',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #0E0E10;
+      color: #141416;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .pink-waves {
+      background-color: #F2A3C7;
+      background-image:
+        radial-gradient(circle at 88% 18%, rgba(255, 255, 255, 0.32) 0%, transparent 45%),
+        radial-gradient(circle at 12% 85%, rgba(255, 255, 255, 0.25) 0%, transparent 42%);
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 22s linear infinite;
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0E0E10;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #F2A3C7;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="p-2.5 sm:p-5 md:p-7 selection:bg-zine-ink selection:text-zine-pink">
+
+  <!-- Top Scroll Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 z-50 h-[3px] bg-white/10 no-print">
+    <div id="scrollBar" class="h-full w-0 bg-zine-pink transition-all duration-150"></div>
+  </div>
+
+  <!-- Main Zine Frame -->
+  <div class="max-w-5xl mx-auto space-y-4 sm:space-y-5">
+
+    <!-- Top Quick Navigation Bar -->
+    <header class="rounded-2xl bg-zine-pink px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 shadow-lg no-print">
+      <a href="#top" class="flex items-center gap-2.5">
+        <span class="font-display text-sm sm:text-base font-bold tracking-tight text-zine-ink">
+          LAIBA MUGHAL
+        </span>
+        <span class="hidden sm:inline-block px-2 py-0.5 rounded-full bg-zine-ink text-zine-pink text-[11px] font-semibold">
+          Portfolio &amp; CV
+        </span>
+      </a>
+
+      <nav class="flex flex-wrap items-center gap-2 sm:gap-4 text-xs font-bold text-zine-ink">
+        <a href="#about" class="hover:underline">About Me</a>
+        <a href="#experience" class="hover:underline">Experience</a>
+        <a href="#education" class="hover:underline">Education</a>
+        <a href="#skills" class="hover:underline">Skills</a>
+        <a href="#websites" class="hover:underline">My Websites</a>
+        <a href="#contact" class="px-3 py-1.5 rounded-full bg-zine-ink text-white hover:opacity-90 transition">
+          Contact
+        </a>
+      </nav>
+    </header>
+
+    <!-- =========================================================
+         HERO BANNER (Pink Zine Cover Style)
+    ========================================================= -->
+    <section id="top" class="relative overflow-hidden rounded-2xl pink-waves border border-zine-pink/50 px-6 sm:px-10 pt-8 pb-0 shadow-2xl reveal">
+      <!-- Decorative Spinning Star -->
+      <svg class="w-10 h-10 sm:w-12 sm:h-12 text-white/85 absolute top-5 right-6 animate-spin-slow pointer-events-none" viewBox="0 0 48 48" fill="currentColor">
+        <path d="M24 2 L28.5 19.5 L46 24 L28.5 28.5 L24 46 L19.5 28.5 L2 24 L19.5 19.5 Z" />
+      </svg>
+
+      <div class="text-center max-w-3xl mx-auto relative z-10">
+        <p class="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-zine-ink/80">
+          Laiba Mughal
+        </p>
+        <h2 class="font-display text-sm sm:text-lg font-bold uppercase tracking-[0.16em] text-zine-ink mt-1">
+          Graphic and Web Designer
+        </h2>
+
+        <h1 class="font-display text-5xl sm:text-7xl md:text-8xl font-bold tracking-tight text-zine-ink mt-2 leading-none">
+          Port<span class="font-script italic font-bold text-white drop-shadow-sm text-6xl sm:text-8xl md:text-9xl mx-0.5">f</span>olio
+        </h1>
+      </div>
+
+      <!-- Bottom Strip Inside Hero -->
+      <div class="mt-6 sm:mt-8 pt-4 pb-5 border-t border-zine-ink/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-bold text-zine-ink">
+        <span class="font-script text-2xl sm:text-3xl text-white drop-shadow-sm">
+          Your creator • Laiba Mughal
+        </span>
+        <div class="flex flex-wrap items-center gap-4 text-right">
+          <span>Phone: 03285597826</span>
+          <span>Email: amjadanwar89890@gmail.com</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Animated Ticker Strip -->
+    <div class="overflow-hidden rounded-xl bg-zine-ink border border-zine-pink/40 py-2.5 no-print reveal">
+      <div class="animate-marquee text-xs font-bold uppercase tracking-[0.2em] text-zine-pink">
+        <span class="mx-6">✦ LAIBA MUGHAL</span>
+        <span class="mx-6">✦ GRAPHIC DESIGNER</span>
+        <span class="mx-6">✦ WEB DEVELOPER</span>
+        <span class="mx-6">✦ COMPUTER TEACHER</span>
+        <span class="mx-6">✦ BSCS • COTHM CERTIFIED</span>
+        <span class="mx-6">✦ LAIBA MUGHAL</span>
+        <span class="mx-6">✦ GRAPHIC DESIGNER</span>
+        <span class="mx-6">✦ WEB DEVELOPER</span>
+        <span class="mx-6">✦ COMPUTER TEACHER</span>
+        <span class="mx-6">✦ BSCS • COTHM CERTIFIED</span>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         ROW 2: ABOUT ME & TECHNICAL SKILLS
+    ========================================================= -->
+    <section id="about" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 reveal">
+      <!-- Left Card: About Me -->
+      <div class="rounded-2xl bg-zine-paper p-6 sm:p-8 flex flex-col justify-between gap-5 shadow-xl animate-float-card">
+        <div>
+          <div class="inline-block px-4 py-1.5 rounded-full bg-zine-pink text-zine-ink font-display text-lg sm:text-xl font-bold mb-4">
+            ABOUT ME ✦
+          </div>
+          <p class="font-script text-2xl sm:text-3xl font-bold text-zine-ink leading-none mb-3">
+            Hello, I’m Laiba Mughal!
+          </p>
+          <p class="text-xs sm:text-sm text-zine-ink/85 leading-relaxed">
+            I am Laiba Mughal, a BSCS student and COTHM-certified Graphic Designer with hands-on experience in graphic design, web development, and teaching computer skills. I focus on clean design, structured code, and dependable delivery.
+          </p>
+        </div>
+
+        <div class="pt-3 border-t border-zine-ink/10 flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-zine-ink/80">
+          <span>Role: Graphic &amp; Web Designer</span>
+          <span>Languages: English &amp; Urdu</span>
+        </div>
+      </div>
+
+      <!-- Right Card: Technical Skills -->
+      <div id="skills" class="rounded-2xl bg-zine-pink p-6 sm:p-8 flex flex-col justify-between gap-5 shadow-xl text-zine-ink">
+        <div>
+          <span class="inline-block px-3.5 py-1 rounded-full bg-zine-ink text-white text-xs font-bold uppercase tracking-wider mb-4">
+            Technical Skills ✦
+          </span>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg bg-zine-ink text-zine-pink text-xs font-bold">Photoshop (Ps)</span>
+            <span class="px-3 py-1.5 rounded-lg bg-zine-ink text-zine-pink text-xs font-bold">Illustrator (Ai)</span>
+            <span class="px-3 py-1.5 rounded-lg bg-zine-ink text-white text-xs font-semibold">Canva</span>
+            <span class="px-3 py-1.5 rounded-lg bg-zine-paper border border-zine-ink/15 text-xs font-bold text-zine-ink">HTML</span>
+            <span class="px-3 py-1.5 rounded-lg bg-zine-paper border border-zine-ink/15 text-xs font-bold text-zine-ink">CSS</span>
+            <span class="px-3 py-1.5 rounded-lg bg-zine-paper border border-zine-ink/15 text-xs font-bold text-zine-ink">JavaScript</span>
+            <span class="px-3 py-1.5 rounded-lg bg-zine-paper border border-zine-ink/15 text-xs font-bold text-zine-ink">C++</span>
+            <span class="px-3 py-1.5 rounded-lg bg-zine-paper border border-zine-ink/15 text-xs font-bold text-zine-ink">Python</span>
+            <span class="px-3 py-1.5 rounded-lg bg-zine-paper border border-zine-ink/15 text-xs font-bold text-zine-ink">MS Office</span>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <span class="inline-block px-3 py-1 rounded-full bg-zine-blush text-zine-ink text-[11px] font-bold uppercase tracking-wider">
+            Soft Skills
+          </span>
+          <div class="flex flex-wrap gap-2 text-xs font-semibold">
+            <span class="px-3 py-1 rounded-full bg-zine-paper">Communication Skills</span>
+            <span class="px-3 py-1 rounded-full bg-zine-paper">Time Management</span>
+            <span class="px-3 py-1 rounded-full bg-zine-paper">Problem-Solving</span>
+            <span class="px-3 py-1 rounded-full bg-zine-paper">Adaptability</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ROW 3: WORK EXPERIENCE & EDUCATION / CERTIFICATION
+    ========================================================= -->
+    <section id="experience" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 reveal">
+      <!-- Experience Card -->
+      <div class="rounded-2xl bg-zine-paper p-6 sm:p-8 shadow-xl space-y-4">
+        <div class="inline-block px-4 py-1.5 rounded-full bg-zine-pink text-zine-ink font-display text-lg font-bold">
+          EXPERIENCE ✦
+        </div>
+
+        <div class="space-y-3 text-xs sm:text-sm text-zine-ink">
+          <div class="p-3.5 rounded-xl bg-zine-blush border border-zine-ink/10 transition hover:-translate-y-0.5">
+            <p class="font-display font-bold text-sm sm:text-base">Graphic Designer</p>
+            <p class="text-zine-ink/80 mt-0.5">Visual layouts, brand graphics, and digital creatives using Photoshop, Illustrator, and Canva.</p>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-zine-blush border border-zine-ink/10 transition hover:-translate-y-0.5">
+            <p class="font-display font-bold text-sm sm:text-base">Web Developer</p>
+            <p class="text-zine-ink/80 mt-0.5">Building clean, responsive websites with HTML, CSS, and JavaScript.</p>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-zine-blush border border-zine-ink/10 transition hover:-translate-y-0.5">
+            <p class="font-display font-bold text-sm sm:text-base">Computer Teacher</p>
+            <p class="text-zine-ink/80 mt-0.5">Teaching computer fundamentals, MS Office, and practical digital skills.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Education & Certification Card -->
+      <div id="education" class="rounded-2xl bg-zine-paper p-6 sm:p-8 shadow-xl space-y-4">
+        <div class="inline-block px-4 py-1.5 rounded-full bg-zine-pink text-zine-ink font-display text-lg font-bold">
+          EDUCATION &amp; CERTIFICATE ✦
+        </div>
+
+        <div class="space-y-3 text-xs sm:text-sm text-zine-ink">
+          <div class="p-3.5 rounded-xl bg-zine-blush border border-zine-ink/10 transition hover:-translate-y-0.5">
+            <p class="font-display font-bold text-sm sm:text-base">BSCS (Bachelor of Science in Computer Science)</p>
+            <p class="text-zine-ink/80 mt-0.5">Computer science coursework including C++, Python, and web development.</p>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-zine-blush border border-zine-ink/10 transition hover:-translate-y-0.5">
+            <p class="font-display font-bold text-sm sm:text-base">Punjab College</p>
+            <p class="text-zine-ink/80 mt-0.5">Academic foundation and core studies.</p>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-zine-blush border border-zine-ink/10 transition hover:-translate-y-0.5">
+            <p class="font-display font-bold text-sm sm:text-base">Scholar Public School</p>
+            <p class="text-zine-ink/80 mt-0.5">School education.</p>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-zine-pink/40 border border-zine-ink/15 transition hover:-translate-y-0.5">
+            <p class="font-display font-bold text-sm sm:text-base">COTHM Certificate — Graphic Designer</p>
+            <p class="text-zine-ink/85 mt-0.5">Certified training in graphic design.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ROW 4: MY WEBSITES (All 6 Live Links in Zine Grid)
+    ========================================================= -->
+    <section id="websites" class="rounded-2xl bg-zine-paper p-6 sm:p-8 shadow-xl reveal">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <div class="inline-block px-4 py-1.5 rounded-full bg-zine-pink text-zine-ink font-display text-lg sm:text-xl font-bold">
+          MY WEBSITES ✦
+        </div>
+        <span class="text-xs font-bold uppercase tracking-wider text-zine-ink/70">
+          6 Live Links • Laiba Mughal
+        </span>
+      </div>
+
+      <div id="websitesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Populated by JavaScript -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ROW 4: CONTACT FOOTER CARD
+    ========================================================= -->
+    <section id="contact" class="rounded-2xl bg-zine-pink p-6 sm:p-8 shadow-xl text-zine-ink flex flex-col md:flex-row items-start md:items-center justify-between gap-5 reveal">
+      <div>
+        <span class="font-script text-3xl sm:text-4xl font-bold text-white drop-shadow-sm block">
+          Let’s Work Together
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-zine-ink mt-0.5">
+          Laiba Mughal
+        </h2>
+        <p class="text-xs sm:text-sm font-medium text-zine-ink/85 mt-1">
+          03285597826 • amjadanwar89890@gmail.com
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5 no-print">
+        <button onclick="copyText('03285597826', 'Phone copied: 03285597826')" class="px-4 py-2 rounded-full bg-zine-paper hover:bg-white text-xs font-bold text-zine-ink transition cursor-pointer shadow">
+          Copy Phone
+        </button>
+        <button onclick="copyText('amjadanwar89890@gmail.com', 'Email copied: amjadanwar89890@gmail.com')" class="px-4 py-2 rounded-full bg-zine-ink hover:opacity-90 text-xs font-bold text-zine-pink transition cursor-pointer shadow">
+          Copy Email
+        </button>
+        <button onclick="window.print()" class="px-4 py-2 rounded-full bg-zine-blush hover:bg-white border border-zine-ink/20 text-xs font-bold text-zine-ink transition cursor-pointer">
+          Print CV
+        </button>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-16 opacity-0 transition-all duration-300 pointer-events-none no-print">
+    <div class="rounded-full bg-zine-ink border border-zine-pink px-4 py-2 text-xs font-bold text-zine-pink shadow-xl">
+      <span id="toastText">Copied</span>
+    </div>
+  </div>
+
+  <script>
+    const myWebsites = [
+      {
+        title: 'Food Restaurant',
+        url: 'https://laibamughal0303-gif.github.io/food-resturant/'
+      },
+      {
+        title: 'Brand Portfolio',
+        url: 'https://laibamughal0303-gif.github.io/brand-portfolio/'
+      },
+      {
+        title: 'Space Portfolio',
+        url: 'https://laibamughal0303-gif.github.io/space-porfolio/'
+      },
+      {
+        title: 'My Portfolio 28',
+        url: 'https://laibamughal0303-gif.github.io/my.portfolio28/'
+      },
+      {
+        title: 'Website Portfolio',
+        url: 'https://laibamughal0303-gif.github.io/website-portfolio/'
+      },
+      {
+        title: 'Laiba Portfolio',
+        url: 'https://laibamughal0303-gif.github.io/laiba-portfolio/'
+      }
+    ];
+
+    function renderMyWebsites() {
+      const container = document.getElementById('websitesGrid');
+      if (!container) return;
+
+      container.innerHTML = myWebsites.map((site, index) => `
+        <article class="rounded-xl bg-zine-blush border border-zine-ink/15 hover:border-zine-ink p-4 flex flex-col justify-between gap-3 transition-all duration-300 hover:-translate-y-1">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-zine-pink text-zine-ink text-[11px] font-extrabold">
+                0${index + 1}
+              </span>
+              <span class="text-[11px] font-bold text-zine-ink/70">Live Site</span>
+            </div>
+            <h3 class="font-display text-base font-bold text-zine-ink mt-2">
+              ${site.title}
+            </h3>
+            <p class="mt-2 p-2 rounded-lg bg-white border border-zine-ink/10 text-[11px] font-mono text-zine-ink/85 break-all">
+              ${site.url}
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2 no-print">
+            <a href="${site.url}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-1.5 px-3 rounded-full bg-zine-ink hover:opacity-90 text-xs font-bold text-zine-pink transition">
+              Open Link ↗
+            </a>
+            <button onclick="copyText('${site.url}', 'Link copied')" class="py-1.5 px-3 rounded-full bg-zine-pink hover:bg-zine-pinkDeep text-xs font-bold text-zine-ink transition cursor-pointer">
+              Copy
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function copyText(value, message) {
+      const el = document.createElement('textarea');
+      el.value = value;
+      el.setAttribute('readonly', '');
+      el.style.position = 'absolute';
+      el.style.left = '-9999px';
+      document.body.appendChild(el);
+      el.select();
+      try {
+        document.execCommand('copy');
+      } catch (e) {
+        // Fallback ignored safely
+      }
+      document.body.removeChild(el);
+      showToast(message || 'Copied');
+    }
+
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.remove('translate-y-16', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-16', 'opacity-0');
+      }, 2200);
+    }
+
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      const bar = document.getElementById('scrollBar');
+      if (bar) bar.style.width = `${progress}%`;
+    }, { passive: true });
+
+    let revealObserver;
+    function initReveals() {
+      if (!revealObserver) {
+        revealObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry, index) => {
+            if (entry.isIntersecting) {
+              setTimeout(() => {
+                entry.target.classList.add('is-visible');
+              }, Math.min(index * 70, 210));
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+      }
+      document.querySelectorAll('.reveal:not(.is-visible)').forEach((el) => revealObserver.observe(el));
+    }
+
+    renderMyWebsites();
+    initReveals();
+  </script>
+</body>
+</html>
